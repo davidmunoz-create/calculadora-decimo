@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora del décimo tercer sueldo 2026</title>
+<style>html,body{margin:0;padding:0;background:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}.dts13{margin:0 auto!important}</style>
+</head>
+<body>
+<div class="dts13" data-dts13>
+<style>
+.dts13{--ink:#1c2230;--muted:#5d6675;--rule:#d6dbe2;--field:#f5f7fa;--accent:#0a5a82;--accent-soft:#e6f0f6;
+  font-family:inherit;color:var(--ink);max-width:680px;margin:1.5rem auto;border:1px solid var(--rule);border-radius:10px;background:#fff;overflow:hidden;line-height:1.45;box-sizing:border-box}
+.dts13 *,.dts13 *::before,.dts13 *::after{box-sizing:border-box}
+.dts13 .dts13-head{padding:1.1rem 1.25rem .9rem;border-bottom:1px solid var(--rule)}
+.dts13 .dts13-title{font-size:1.2rem;font-weight:700;margin:0 0 .25rem}
+.dts13 .dts13-sub{font-size:.92rem;color:var(--muted);margin:0}
+.dts13 .dts13-quick{display:flex;flex-wrap:wrap;gap:.5rem;align-items:flex-end;padding:1rem 1.25rem;background:var(--field);border-bottom:1px solid var(--rule)}
+.dts13 .dts13-quick label{flex:1 1 180px;font-size:.85rem;color:var(--muted)}
+.dts13 input{width:100%;font:inherit;font-size:1rem;color:var(--ink);padding:.55rem .65rem;border:1px solid var(--rule);border-radius:6px;background:#fff;font-variant-numeric:tabular-nums}
+.dts13 input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.dts13 button{font:inherit;font-size:.92rem;padding:.58rem .9rem;border-radius:6px;cursor:pointer;border:1px solid var(--accent);background:#fff;color:var(--accent)}
+.dts13 button.dts13-primary{background:var(--accent);color:#fff}
+.dts13 button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.dts13 .dts13-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem 1rem;padding:1.1rem 1.25rem}
+.dts13 .dts13-grid label{font-size:.85rem;color:var(--muted);display:block}
+.dts13 .dts13-grid label span{display:block;margin-bottom:.2rem}
+.dts13 .dts13-result{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.75rem;padding:1rem 1.25rem;background:var(--accent-soft);border-top:1px solid var(--rule)}
+.dts13 .dts13-label{font-size:.9rem;color:var(--muted);margin:0}
+.dts13 .dts13-value{font-size:2.1rem;font-weight:700;margin:0;font-variant-numeric:tabular-nums;color:var(--accent)}
+.dts13 .dts13-detail{font-size:.85rem;color:var(--muted);margin:.15rem 0 0;font-variant-numeric:tabular-nums}
+.dts13 .dts13-note{font-size:.8rem;color:var(--muted);padding:.85rem 1.25rem 1rem;margin:0;border-top:1px solid var(--rule)}
+@media (max-width:560px){.dts13 .dts13-grid{grid-template-columns:repeat(2,1fr)}.dts13 .dts13-value{font-size:1.75rem}}
+</style>
+
+<div class="dts13-head">
+  <p class="dts13-title">Calculadora del décimo tercer sueldo 2026</p>
+  <p class="dts13-sub">Ingrese lo recibido en cada mes, entre diciembre de 2025 y noviembre de 2026. Los meses sin trabajo pueden quedar vacíos.</p>
+</div>
+
+<div class="dts13-quick">
+  <label>Mismo sueldo todos los meses (USD)
+    <input type="text" inputmode="decimal" autocomplete="off" data-dts13-same placeholder="Ej. 800">
+  </label>
+  <button type="button" data-dts13-fill>Llenar los 12 meses</button>
+  <button type="button" data-dts13-sbu>Usar salario básico</button>
+</div>
+
+<div class="dts13-grid" data-dts13-grid></div>
+
+<div class="dts13-result" aria-live="polite">
+  <div>
+    <p class="dts13-label">Valor a recibir</p>
+    <p class="dts13-value" data-dts13-out>USD 0,00</p>
+    <p class="dts13-detail" data-dts13-detail>Total del periodo USD 0,00 dividido para 12</p>
+  </div>
+  <button type="button" class="dts13-primary" data-dts13-reset>Borrar valores</button>
+</div>
+
+<p class="dts13-note">Se suman el sueldo, las horas extras, las comisiones y las bonificaciones. No se incluyen utilidades, vacaciones, décimo cuarto sueldo, viáticos ni compensación por salario digno. Cálculo referencial según el artículo 111 del Código del Trabajo.</p>
+
+<script>
+(function(){
+  var roots=document.querySelectorAll('[data-dts13]');
+  var root=roots[roots.length-1];
+  if(!root||root.getAttribute('data-dts13-ready'))return;
+  root.setAttribute('data-dts13-ready','1');
+  var months=['Diciembre 2025','Enero 2026','Febrero 2026','Marzo 2026','Abril 2026','Mayo 2026','Junio 2026','Julio 2026','Agosto 2026','Septiembre 2026','Octubre 2026','Noviembre 2026'];
+  var grid=root.querySelector('[data-dts13-grid]');
+  var inputs=[];
+  months.forEach(function(m){
+    var l=document.createElement('label');
+    var s=document.createElement('span');s.textContent=m;
+    var i=document.createElement('input');
+    i.type='text';i.inputMode='decimal';i.autocomplete='off';i.setAttribute('aria-label','Remuneración de '+m);
+    i.addEventListener('input',calc);
+    l.appendChild(s);l.appendChild(i);grid.appendChild(l);inputs.push(i);
+  });
+  function parse(v){
+    v=String(v||'').replace(/[^\d.,]/g,'');
+    if(!v)return 0;
+    var c=v.lastIndexOf(','),p=v.lastIndexOf('.');
+    if(c>-1&&p>-1){var d=c>p?',':'.';v=v.split(d===','?'.':',').join('').replace(d,'.');}
+    else{var sep=c>-1?',':(p>-1?'.':null);
+      if(sep){var parts=v.split(sep);var last=parts[parts.length-1];
+        if(parts.length>2||last.length===3){v=parts.join('');}else{v=parts.join('.');}}}
+    var n=parseFloat(v);return isNaN(n)?0:n;
+  }
+  function fmt(n){
+    var p=(Math.round(n*100)/100).toFixed(2).split('.');
+    return 'USD '+p[0].replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0')+','+p[1];
+  }
+  var out=root.querySelector('[data-dts13-out]'),det=root.querySelector('[data-dts13-detail]');
+  function calc(){
+    var t=0;inputs.forEach(function(i){t+=parse(i.value);});
+    out.textContent=fmt(t/12);
+    det.textContent='Total del periodo '+fmt(t)+' dividido para 12';
+  }
+  root.querySelector('[data-dts13-fill]').addEventListener('click',function(){
+    var v=root.querySelector('[data-dts13-same]').value;
+    if(!parse(v))return;
+    inputs.forEach(function(i){i.value=v;});calc();
+  });
+  root.querySelector('[data-dts13-sbu]').addEventListener('click',function(){
+    inputs.forEach(function(i,k){i.value=k===0?'470':'482';});
+    root.querySelector('[data-dts13-same]').value='';calc();
+  });
+  root.querySelector('[data-dts13-reset]').addEventListener('click',function(){
+    inputs.forEach(function(i){i.value='';});
+    root.querySelector('[data-dts13-same]').value='';calc();inputs[0].focus();
+  });
+  calc();
+})();
+</script>
+</div>
+
+</body>
+</html>
