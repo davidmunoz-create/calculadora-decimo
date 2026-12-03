@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora del aporte al IESS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>html,body{margin:0;padding:0;background:#fff;font-family:Roboto,Arial,sans-serif}.iessd{margin:0 auto!important}</style>
+</head>
+<body>
+<div class="iessd" data-iessd>
+<style>
+.iessd{--ink:#18243e;--muted:#55607a;--rule:#dcdfea;--field:#f4f5fb;--accent:#2927b9;--accent-soft:#eeeefb;--turq:#23dcd1;--warn:#8a4b00;
+  font-family:Roboto,Arial,sans-serif;color:var(--ink);max-width:680px;margin:1.5rem auto;border:1px solid var(--rule);border-radius:10px;background:#fff;overflow:hidden;line-height:1.45;box-sizing:border-box}
+.iessd *,.iessd *::before,.iessd *::after{box-sizing:border-box}
+.iessd .iessd-head{padding:1.1rem 1.25rem .9rem;border-bottom:1px solid var(--rule);border-top:6px solid var(--turq)}
+.iessd .iessd-title{font-family:Archivo,Roboto,Arial,sans-serif;font-size:1.3rem;font-weight:700;margin:0 0 .25rem;color:var(--ink)}
+.iessd .iessd-sub{font-size:.92rem;color:var(--muted);margin:0}
+.iessd .iessd-form{display:grid;grid-template-columns:1fr 1fr;gap:.85rem 1rem;padding:1rem 1.25rem;background:var(--field);border-bottom:1px solid var(--rule)}
+.iessd .iessd-form label{font-size:.85rem;color:var(--muted);display:block;margin:0}
+.iessd .iessd-form label>span{display:block;margin-bottom:.2rem}
+.iessd .iessd-wide{grid-column:1/-1}
+.iessd input,.iessd select{width:100%;font:inherit;font-size:1rem;color:var(--ink);padding:.55rem .65rem;border:1px solid var(--rule);border-radius:6px;background:#fff;font-variant-numeric:tabular-nums}
+.iessd input:focus,.iessd select:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.iessd .iessd-result{padding:1rem 1.25rem;background:var(--accent-soft);border-bottom:1px solid var(--rule);border-left:6px solid var(--turq)}
+.iessd .iessd-label{font-family:Archivo,Roboto,Arial,sans-serif;font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);margin:0}
+.iessd .iessd-value{font-family:Archivo,Roboto,Arial,sans-serif;font-size:2.2rem;font-weight:800;margin:0;font-variant-numeric:tabular-nums;color:var(--accent)}
+.iessd .iessd-detail{font-size:.9rem;color:var(--ink);margin:.2rem 0 0}
+.iessd .iessd-warn{font-size:.85rem;color:var(--warn);margin:.5rem 0 0}
+.iessd .iessd-tablewrap{padding:.6rem 1.25rem .9rem}
+.iessd table{width:100%;border-collapse:collapse;font-size:.9rem;font-variant-numeric:tabular-nums}
+.iessd th,.iessd td{padding:.45rem .25rem;border-bottom:1px solid var(--rule);text-align:right}
+.iessd th:first-child,.iessd td:first-child{text-align:left}
+.iessd thead th{font-family:Archivo,Roboto,Arial,sans-serif;font-weight:700;color:var(--accent);font-size:.8rem}
+.iessd tr.iessd-sum td{font-weight:700;border-bottom:0;color:var(--accent)}
+.iessd .iessd-note{font-size:.8rem;color:var(--muted);padding:.85rem 1.25rem 1rem;margin:0;border-top:1px solid var(--rule)}
+@media (max-width:560px){.iessd .iessd-form{grid-template-columns:1fr}.iessd .iessd-value{font-size:1.75rem}.iessd table{font-size:.84rem}}
+</style>
+
+<div class="iessd-head">
+  <p class="iessd-title">¿Cuánto le descuentan de su sueldo para el IESS?</p>
+  <p class="iessd-sub">Para trabajadores con relación de dependencia. Ingrese lo que recibe en un mes.</p>
+</div>
+
+<div class="iessd-form">
+  <label><span>Sueldo mensual (USD)</span>
+    <input type="text" inputmode="decimal" autocomplete="off" data-iessd-sueldo placeholder="Ej. 800">
+  </label>
+  <label><span>Horas extras, comisiones o bonos del mes (USD)</span>
+    <input type="text" inputmode="decimal" autocomplete="off" data-iessd-extra placeholder="Opcional">
+  </label>
+  <label class="iessd-wide"><span>Tipo de trabajador</span>
+    <select data-iessd-sector>
+      <option value="priv">Sector privado</option>
+      <option value="pub">Servidor público o docente fiscal</option>
+      <option value="gad">Municipio, prefectura o banca</option>
+    </select>
+  </label>
+</div>
+
+<div class="iessd-result" aria-live="polite">
+  <p class="iessd-label">Descuento mensual para el IESS</p>
+  <p class="iessd-value" data-iessd-out>USD 0,00</p>
+  <p class="iessd-detail" data-iessd-detail>Ingrese su sueldo para ver el cálculo.</p>
+  <p class="iessd-warn" data-iessd-warn hidden></p>
+</div>
+
+<div class="iessd-tablewrap">
+  <table>
+    <thead><tr><th scope="col">Concepto (USD)</th><th scope="col">Al mes</th><th scope="col">Al año</th></tr></thead>
+    <tbody>
+      <tr><td>Ingreso sujeto a aporte</td><td data-c="bm"></td><td data-c="ba"></td></tr>
+      <tr><td data-c="lp">Descuento al trabajador</td><td data-c="pm"></td><td data-c="pa"></td></tr>
+      <tr><td>Ingreso después del aporte</td><td data-c="nm"></td><td data-c="na"></td></tr>
+      <tr><td data-c="le">Pago del empleador</td><td data-c="em"></td><td data-c="ea"></td></tr>
+      <tr class="iessd-sum"><td data-c="lt">Total que recibe el IESS</td><td data-c="tm"></td><td data-c="ta"></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p class="iessd-note">El aporte se calcula sobre el sueldo más horas extras, comisiones y otros pagos habituales. No se aplica al décimo tercero, al décimo cuarto, a las utilidades ni a la compensación por salario digno. El empleador retiene el aporte personal del sueldo y lo paga al IESS junto con su aporte patronal, que no se descuenta al trabajador. El ingreso después del aporte no incluye el impuesto a la renta ni otros descuentos. Para jornada completa, la base mínima es el salario básico de USD 482 en 2026. Tasas de la Resolución C.D. 501 del IESS y artículos 11 y 14 de la Ley de Seguridad Social.</p>
+
+<script>
+(function(){
+  var roots=document.querySelectorAll('[data-iessd]');
+  var root=roots[roots.length-1];
+  if(!root||root.getAttribute('data-iessd-ready'))return;
+  root.setAttribute('data-iessd-ready','1');
+  var SBU=482;
+  var TASAS={priv:{p:.0945,e:.1115},pub:{p:.1145,e:.0915},gad:{p:.1145,e:.1115}};
+  function parse(v){
+    v=String(v||'').replace(/[^\d.,]/g,'');
+    if(!v)return 0;
+    var c=v.lastIndexOf(','),p=v.lastIndexOf('.');
+    if(c>-1&&p>-1){var d=c>p?',':'.';v=v.split(d===','?'.':',').join('').replace(d,'.');}
+    else{var sep=c>-1?',':(p>-1?'.':null);
+      if(sep){var parts=v.split(sep);var last=parts[parts.length-1];
+        if(parts.length>2||last.length===3){v=parts.join('');}else{v=parts.join('.');}}}
+    var n=parseFloat(v);return isNaN(n)?0:n;
+  }
+  function r2(n){return Math.round(n*100)/100;}
+  function num(n){var p=r2(n).toFixed(2).split('.');return p[0].replace(/\B(?=(\d{3})+(?!\d))/g,' ')+','+p[1];}
+  function fmt(n){return 'USD '+num(n);}
+  function pct(n){return (n*100).toFixed(2).replace('.',',')+'\u00a0%';}
+  var q=function(s){return root.querySelector(s);};
+  var inS=q('[data-iessd-sueldo]'),inX=q('[data-iessd-extra]'),sel=q('[data-iessd-sector]');
+  var out=q('[data-iessd-out]'),det=q('[data-iessd-detail]'),warn=q('[data-iessd-warn]');
+  function cell(k,v){q('[data-c="'+k+'"]').textContent=v;}
+  function calc(){
+    var s=parse(inS.value),x=parse(inX.value),t=TASAS[sel.value];
+    var base=s+x,pm=r2(base*t.p),em=r2(base*t.e);
+    cell('lp','Descuento al trabajador ('+pct(t.p)+')');
+    cell('le','Pago del empleador ('+pct(t.e)+')');
+    cell('lt','Total que recibe el IESS ('+pct(t.p+t.e)+')');
+    cell('bm',num(base));cell('ba',num(base*12));
+    cell('pm',num(pm));cell('pa',num(pm*12));
+    cell('nm',num(base-pm));cell('na',num((base-pm)*12));
+    cell('em',num(em));cell('ea',num(em*12));
+    cell('tm',num(pm+em));cell('ta',num((pm+em)*12));
+    out.textContent=fmt(pm);
+    det.textContent=base?'Se aplica el '+pct(t.p)+' a '+fmt(base)+'. Después del aporte recibiría '+fmt(base-pm)+'. Aparte, el empleador paga '+fmt(em)+', que no sale de su sueldo.':'Ingrese su sueldo para ver el cálculo.';
+    if(s&&s<SBU){warn.hidden=false;warn.textContent='El sueldo ingresado es menor que el salario básico. En jornada completa, el aporte no puede calcularse sobre menos de USD 482.';}
+    else{warn.hidden=true;}
+  }
+  [inS,inX].forEach(function(i){i.addEventListener('input',calc);});
+  sel.addEventListener('change',calc);
+  calc();
+})();
+</script>
+</div>
+
+</body>
+</html>
